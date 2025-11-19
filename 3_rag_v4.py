@@ -22,6 +22,9 @@ PDF_PATH = "islr.pdf"  # change to your file
 INDEX_ROOT = Path(".indices")
 INDEX_ROOT.mkdir(exist_ok=True)
 
+# update the Langsmith project name
+os.environ['LANGCHAIN_PROJECT'] = 'RAG Chain Full-Tracing'
+
 # ----------------- helpers (traced) -----------------
 @traceable(name="load_pdf")
 def load_pdf(path: str):

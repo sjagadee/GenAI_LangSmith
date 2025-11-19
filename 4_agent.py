@@ -5,8 +5,12 @@ from langchain_community.tools import DuckDuckGoSearchRun
 from langchain.agents import create_react_agent, AgentExecutor
 from langchain import hub
 from dotenv import load_dotenv
+import os
 
 load_dotenv()
+
+# update the Langsmith project name
+os.environ['LANGCHAIN_PROJECT'] = 'reAct Agent Demo'
 
 search_tool = DuckDuckGoSearchRun()
 
@@ -15,7 +19,7 @@ def get_weather_data(city: str) -> str:
   """
   This function fetches the current weather data for a given city
   """
-  url = f'https://api.weatherstack.com/current?access_key=f07d9636974c4120025fadf60678771b&query={city}'
+  url = f'https://api.weatherstack.com/current?access_key={os.getenv("WEATHER_API_KEY")}&query={city}'
 
   response = requests.get(url)
 
@@ -41,12 +45,12 @@ agent_executor = AgentExecutor(
     max_iterations=5
 )
 
-# What is the release date of Dhadak 2?
+# When was the movie 'Kantara - Chapter 1 released?
 # What is the current temp of gurgaon
-# Identify the birthplace city of Kalpana Chawla (search) and give its current temperature.
+# What is the capital of Karnataka and what is the current temperature of that city?
 
 # Step 5: Invoke
-response = agent_executor.invoke({"input": "What is the current temp of gurgaon"})
+response = agent_executor.invoke({"input": "What is the capital of Karnataka and what is the current temperature of that city?"})
 print(response)
 
 print(response['output'])

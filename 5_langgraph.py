@@ -9,9 +9,11 @@ from pydantic import BaseModel, Field
 from langsmith import traceable
 from langchain_openai import ChatOpenAI
 from langgraph.graph import StateGraph, START, END
+import os
 
 # ---------- Setup ----------
 load_dotenv()
+os.environ['LANGCHAIN_PROJECT'] = 'LangGraph Demo'
 model = ChatOpenAI(model="gpt-4o-mini", temperature=0)
 
 # ---------- Structured schema & model ----------
